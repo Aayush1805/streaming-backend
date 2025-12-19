@@ -1,0 +1,15 @@
+{
+  "name": "streaming-backend",
+  "version": "1.0.0",
+  "description": "This is the backend of a video streaming project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "backend",
+    "streaming"
+  ],
+  "author": "Aayuush Vijayvergia",
+  "license": "ISC"
+}
