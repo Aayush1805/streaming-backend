@@ -30,8 +30,8 @@ const registerUser = asyncHandler(async (req, res) => {
 
   if (existingUser) throw new ApiError(409, "User already exists");
 
-  const avatarLocalPath = req.fields?.avatar[0]?.path
-  const coverImageLocalPath = req.fields?.coverImage[0]?.path
+  const avatarLocalPath = req.files?.avatar[0]?.path
+  const coverImageLocalPath = req.files?.coverImage[0]?.path
 
   if(!avatarLocalPath) {
     throw new ApiError(400, "Avatar file is required.")
@@ -41,7 +41,7 @@ const registerUser = asyncHandler(async (req, res) => {
   const coverImage = await uploadOnCloudinary(coverImageLocalPath)
 
   if(!avatar) {
-    throw new ApiError(400, "Avatar is uploaded.")
+    throw new ApiError(400, "Avatar file is required.")
   }
 
   const user = await User.create({
